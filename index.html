@@ -1,1 +1,142 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d14">
+  <title>InstaTask Pro — Social Task Marketplace</title>
+  <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-icon">I</span>
+        <span>InstaTask<span class="brand-accent"> Pro</span></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation">
+        <button class="nav-item active" data-page="overview">▦ <span>Overview</span></button>
+        <button class="nav-item" data-page="marketplace">◎ <span>Marketplace</span></button>
+        <button class="nav-item" data-page="mytasks">◷ <span>My Tasks</span></button>
+        <button class="nav-item" data-page="wallet">◈ <span>Wallet</span></button>
+        <button class="nav-item" data-page="advertise">＋ <span>Advertise</span></button>
+      </nav>
+
+      <div class="side-label">ACCOUNT</div>
+      <nav class="navigation">
+        <button class="nav-item" data-page="profile">♙ <span>My Profile</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="online-dot"></div>
+        <div><strong>Marketplace</strong><small>Demo environment</small></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle">☰</button>
+        <div>
+          <div class="breadcrumb">Workspace / <span id="breadcrumb">Overview</span></div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Notifications">♧</button>
+          <div class="user-chip">
+            <div class="avatar">G</div>
+            <div><strong>Guest User</strong><small>Worker account</small></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page active" id="overview">
+        <div class="welcome-banner">
+          <div>
+            <span class="eyebrow">YOUR SOCIAL WORKSPACE</span>
+            <h2>Grow your earnings.<br><span>One task at a time.</span></h2>
+            <p>Discover social tasks, complete them manually and track your progress.</p>
+            <button class="btn btn-light" data-go="marketplace">Explore Marketplace →</button>
+          </div>
+          <div class="banner-art">✦</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>Total Tasks</span><strong id="totalTasks">0</strong><small>Available in demo</small></div>
+          <div class="stat-card"><span>My Applications</span><strong id="myApplications">0</strong><small>Tasks you selected</small></div>
+          <div class="stat-card"><span>Completed</span><strong id="completedTasks">0</strong><small>Locally recorded</small></div>
+          <div class="stat-card"><span>Demo Earnings</span><strong id="totalEarnings">$0.00</strong><small>Not withdrawable</small></div>
+        </div>
+
+        <div class="section-heading">
+          <div><h3>Featured Tasks</h3><p>Explore available opportunities</p></div>
+          <button class="text-button" data-go="marketplace">View all →</button>
+        </div>
+        <div class="task-grid" id="featuredTasks"></div>
+      </section>
+
+      <section class="page" id="marketplace">
+        <div class="section-heading">
+          <div><h3>Task Marketplace</h3><p>Find opportunities and complete tasks manually.</p></div>
+        </div>
+        <div class="filter-bar">
+          <input id="taskSearch" type="search" placeholder="Search tasks or usernames...">
+          <select id="taskFilter">
+            <option value="all">All categories</option>
+            <option value="Follow">Instagram Follow</option>
+            <option value="Like">Instagram Like</option>
+          </select>
+        </div>
+        <div class="task-grid" id="marketTasks"></div>
+      </section>
+
+      <section class="page" id="mytasks">
+        <div class="section-heading"><div><h3>My Tasks</h3><p>Track the tasks you have selected.</p></div></div>
+        <div class="task-grid" id="myTaskList"></div>
+      </section>
+
+      <section class="page" id="wallet">
+        <div class="section-heading"><div><h3>My Wallet</h3><p>Demo transaction overview.</p></div></div>
+        <div class="wallet-card">
+          <span>DEMO AVAILABLE BALANCE</span>
+          <h2 id="walletBalance">$0.00</h2>
+          <p>This is not real money or a withdrawable balance.</p>
+        </div>
+        <div class="panel">
+          <h3>Transaction History</h3>
+          <div id="transactions" class="empty-state">No transactions yet.</div>
+        </div>
+      </section>
+
+      <section class="page" id="advertise">
+        <div class="section-heading"><div><h3>Advertiser Center</h3><p>Create a campaign for manual task participation.</p></div></div>
+        <div class="panel form-panel">
+          <div class="notice">Demo only: campaigns are stored in this browser. They are not published to a real marketplace.</div>
+          <form id="advertForm">
+            <label>Campaign Name<input id="campaignName" required maxlength="70" placeholder="My Instagram Campaign"></label>
+            <label>Task Type<select id="campaignType"><option>Follow</option><option>Like</option></select></label>
+            <label>Instagram URL<input id="campaignUrl" type="url" required placeholder="https://www.instagram.com/..."></label>
+            <label>Reward per task (USD)<input id="campaignReward" type="number" min="0.01" max="10" step="0.01" required placeholder="0.05"></label>
+            <button class="btn btn-primary" type="submit">Create Demo Campaign</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="panel"><h3>My Profile</h3><div class="profile-large">G</div><h2>Guest User</h2><p>Demo worker account</p><div class="notice">Registration and secure account management will be added with the backend.</div></div>
+      </section>
+
+      <section class="page" id="settings">
+        <div class="panel"><h3>Settings</h3><p class="muted">Application preferences and local data.</p><button class="btn btn-danger" id="clearData">Reset Demo Data</button></div>
+      </section>
+
+      <footer>InstaTask Pro © 2026 <span>Manual task marketplace demo</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="src/js/app.js"></script>
+</body>
+</html>
